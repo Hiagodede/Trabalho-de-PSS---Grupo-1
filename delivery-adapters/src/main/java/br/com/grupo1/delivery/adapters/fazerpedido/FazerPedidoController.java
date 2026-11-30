@@ -2,6 +2,8 @@ package br.com.grupo1.delivery.adapters.fazerpedido;
 
 import br.com.grupo1.delivery.application.fazerpedido.FazerPedido;
 import br.com.grupo1.delivery.application.fazerpedido.FazerPedidoEntrada;
+import br.com.grupo1.delivery.application.fazerpedido.FazerPedidoSaida;
+import br.com.grupo1.delivery.domain.RegraDeNegocioException;
 
 /** Recebe o pedido do usuário, monta a entrada e chama o caso de uso. Sem regra de negócio. Dupla A. */
 public class FazerPedidoController {
@@ -15,7 +17,12 @@ public class FazerPedidoController {
     }
 
     public String executar(FazerPedidoEntrada entrada) {
-        // TODO dupla A: chamar o caso de uso e passar a saída para o presenter
-        throw new UnsupportedOperationException("TODO dupla A");
+        try {
+            FazerPedidoSaida saida = casoDeUso.executar(entrada);
+            return presenter.apresentar(saida);
+        } catch (RegraDeNegocioException e) {
+            // restaurante não existe, está fechado, pedido abaixo do mínimo ou item inválido
+            return presenter.apresentarErro(e.getMessage());
+        }
     }
 }
