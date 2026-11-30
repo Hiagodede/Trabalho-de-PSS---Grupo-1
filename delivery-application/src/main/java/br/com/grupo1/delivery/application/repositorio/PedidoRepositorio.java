@@ -10,4 +10,7 @@ public interface PedidoRepositorio {
     void salvar(Pedido pedido);
 
     Optional<Pedido> buscarPorId(String id);
+
+    /** Gera o id do próximo pedido (1, 2, 3...). Quem guarda os pedidos é quem sabe qual é o próximo. */
+    String proximoId();
 }

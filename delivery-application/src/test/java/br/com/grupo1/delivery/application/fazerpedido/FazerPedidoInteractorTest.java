@@ -33,6 +33,11 @@ class FazerPedidoInteractorTest {
         public Optional<Pedido> buscarPorId(String id) {
             return Optional.ofNullable(pedidos.get(id));
         }
+
+        @Override
+        public String proximoId() {
+            return String.valueOf(pedidos.size() + 1);
+        }
     }
 
     private static class RestauranteRepositorioFake implements RestauranteRepositorio {
@@ -78,6 +83,7 @@ class FazerPedidoInteractorTest {
         FazerPedidoSaida saida = casoDeUso.executar(
                 new FazerPedidoEntrada("pizzaria", List.of(item(1, 2))));
         // confere: a saída e o que ficou salvo
+        assertEquals("1", saida.pedidoId()); // primeiro pedido ganha o número 1
         assertEquals(new BigDecimal("58.00"), saida.total());
         assertEquals("RECEBIDO", saida.status());
         Pedido salvo = pedidos.buscarPorId(saida.pedidoId()).orElseThrow();

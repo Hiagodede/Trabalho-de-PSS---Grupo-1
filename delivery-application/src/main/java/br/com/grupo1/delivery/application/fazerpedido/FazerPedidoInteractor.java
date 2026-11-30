@@ -9,7 +9,6 @@ import br.com.grupo1.delivery.domain.restaurante.ItemCardapio;
 import br.com.grupo1.delivery.domain.restaurante.Restaurante;
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
 /** Implementação do caso de uso. Dupla A. */
 public class FazerPedidoInteractor implements FazerPedido {
@@ -55,7 +54,7 @@ public class FazerPedidoInteractor implements FazerPedido {
         }
 
         // 5. cria o pedido (começa como RECEBIDO), salva e devolve a saída
-        String pedidoId = UUID.randomUUID().toString().substring(0, 8);
+        String pedidoId = pedidoRepositorio.proximoId();
         Pedido pedido = new Pedido(pedidoId, restaurante.id(), itens, restaurante.taxaDeEntrega());
         pedidoRepositorio.salvar(pedido);
         return new FazerPedidoSaida(pedido.id(), pedido.total(), pedido.status().name());
