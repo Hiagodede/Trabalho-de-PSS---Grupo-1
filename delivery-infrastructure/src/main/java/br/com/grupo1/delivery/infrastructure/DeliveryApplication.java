@@ -6,15 +6,20 @@ import br.com.grupo1.delivery.adapters.cancelarpedido.CancelarPedidoController;
 import br.com.grupo1.delivery.adapters.cancelarpedido.CancelarPedidoPresenter;
 import br.com.grupo1.delivery.adapters.fazerpedido.FazerPedidoController;
 import br.com.grupo1.delivery.adapters.fazerpedido.FazerPedidoPresenter;
+import br.com.grupo1.delivery.adapters.listarrestaurantes.ListarRestaurantesController;
+import br.com.grupo1.delivery.adapters.listarrestaurantes.ListarRestaurantesPresenter;
 import br.com.grupo1.delivery.adapters.repositorio.PedidoRepositorioEmMemoria;
 import br.com.grupo1.delivery.adapters.repositorio.RestauranteRepositorioEmMemoria;
 import br.com.grupo1.delivery.application.atualizarstatus.AtualizarStatusInteractor;
 import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoInteractor;
 import br.com.grupo1.delivery.application.fazerpedido.FazerPedidoInteractor;
+import br.com.grupo1.delivery.application.listarrestaurantes.ListarRestaurantesInteractor;
+import br.com.grupo1.delivery.domain.restaurante.ItemCardapio;
 import br.com.grupo1.delivery.domain.restaurante.Restaurante;
 import br.com.grupo1.delivery.infrastructure.terminal.MenuTerminal;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * Ponto de entrada: cria as implementações e as entrega aos casos de uso e controllers.
@@ -37,23 +42,28 @@ public final class DeliveryApplication {
                 new AtualizarStatusInteractor(pedidos), new AtualizarStatusPresenter());
         CancelarPedidoController cancelarPedido = new CancelarPedidoController(
                 new CancelarPedidoInteractor(pedidos), new CancelarPedidoPresenter());
+        ListarRestaurantesController listarRestaurantes = new ListarRestaurantesController(
+                new ListarRestaurantesInteractor(restaurantes), new ListarRestaurantesPresenter());
 
         // 4. menu
-        new MenuTerminal(fazerPedido, atualizarStatus, cancelarPedido).iniciar();
+        new MenuTerminal(fazerPedido, atualizarStatus, cancelarPedido, listarRestaurantes).iniciar();
     }
 
     /** Dados de exemplo para a demonstração (ainda não há cadastro de restaurantes). */
     private static void cadastrarRestaurantesDeExemplo(RestauranteRepositorioEmMemoria restaurantes) {
         restaurantes.adicionar(new Restaurante("pizzaria", "Pizzaria do Chefe", true,
-                new BigDecimal("30.00"), new BigDecimal("8.00")));
+                new BigDecimal("30.00"), new BigDecimal("8.00"), List.of(
+                        new ItemCardapio("Pizza Calabresa", new BigDecimal("45.00")),
+                        new ItemCardapio("Pizza Margherita", new BigDecimal("42.00")),
+                        new ItemCardapio("Refrigerante 2L", new BigDecimal("12.00")))));
         restaurantes.adicionar(new Restaurante("sushi", "Sushi da Praça", true,
-                new BigDecimal("50.00"), new BigDecimal("10.00")));
+                new BigDecimal("50.00"), new BigDecimal("10.00"), List.of(
+                        new ItemCardapio("Combo 20 peças", new BigDecimal("65.00")),
+                        new ItemCardapio("Temaki de Salmão", new BigDecimal("28.00")),
+                        new ItemCardapio("Missoshiru", new BigDecimal("9.00")))));
         restaurantes.adicionar(new Restaurante("hamburgueria", "Hamburgueria 24h", false,
-                new BigDecimal("20.00"), new BigDecimal("5.00")));
-
-        System.out.println("Restaurantes disponíveis:");
-        System.out.println("  pizzaria     - Pizzaria do Chefe (aberto, mínimo R$ 30,00, taxa R$ 8,00)");
-        System.out.println("  sushi        - Sushi da Praça (aberto, mínimo R$ 50,00, taxa R$ 10,00)");
-        System.out.println("  hamburgueria - Hamburgueria 24h (fechado)");
+                new BigDecimal("20.00"), new BigDecimal("5.00"), List.of(
+                        new ItemCardapio("X-Burguer", new BigDecimal("25.00")),
+                        new ItemCardapio("Batata Frita", new BigDecimal("15.00")))));
     }
 }

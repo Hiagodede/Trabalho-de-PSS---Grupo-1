@@ -3,11 +3,11 @@ package br.com.grupo1.delivery.infrastructure.terminal;
 import br.com.grupo1.delivery.adapters.atualizarstatus.AtualizarStatusController;
 import br.com.grupo1.delivery.adapters.cancelarpedido.CancelarPedidoController;
 import br.com.grupo1.delivery.adapters.fazerpedido.FazerPedidoController;
+import br.com.grupo1.delivery.adapters.listarrestaurantes.ListarRestaurantesController;
 import br.com.grupo1.delivery.application.atualizarstatus.AtualizarStatusEntrada;
 import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoEntrada;
 import br.com.grupo1.delivery.application.fazerpedido.FazerPedidoEntrada;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -21,13 +21,16 @@ public class MenuTerminal {
     private final FazerPedidoController fazerPedido;
     private final AtualizarStatusController atualizarStatus;
     private final CancelarPedidoController cancelarPedido;
+    private final ListarRestaurantesController listarRestaurantes;
 
     public MenuTerminal(FazerPedidoController fazerPedido,
                         AtualizarStatusController atualizarStatus,
-                        CancelarPedidoController cancelarPedido) {
+                        CancelarPedidoController cancelarPedido,
+                        ListarRestaurantesController listarRestaurantes) {
         this.fazerPedido = fazerPedido;
         this.atualizarStatus = atualizarStatus;
         this.cancelarPedido = cancelarPedido;
+        this.listarRestaurantes = listarRestaurantes;
     }
 
     public void iniciar() {
@@ -57,23 +60,23 @@ public class MenuTerminal {
 
     // ---------- Dupla A: Fazer pedido ----------
     private void fazerPedido(Scanner entrada) {
-        System.out.print("Id do restaurante: ");
-        String restauranteId = entrada.nextLine().trim();
+        System.out.println();
+        System.out.print(listarRestaurantes.executar());
+        System.out.print("\nId do restaurante (o que está entre colchetes): ");
+        String restauranteId = entrada.nextLine().trim().toLowerCase();
         List<FazerPedidoEntrada.Item> itens = new ArrayList<>();
         while (true) {
-            System.out.print("Nome do prato (Enter para terminar): ");
-            String prato = entrada.nextLine().trim();
-            if (prato.isEmpty()) {
+            System.out.print("Número do prato (Enter para terminar): ");
+            String numero = entrada.nextLine().trim();
+            if (numero.isEmpty()) {
                 break;
             }
             try {
                 System.out.print("Quantidade: ");
                 int quantidade = Integer.parseInt(entrada.nextLine().trim());
-                System.out.print("Preço unitário (ex.: 25.90): ");
-                BigDecimal preco = new BigDecimal(entrada.nextLine().trim().replace(',', '.'));
-                itens.add(new FazerPedidoEntrada.Item(prato, quantidade, preco));
+                itens.add(new FazerPedidoEntrada.Item(Integer.parseInt(numero), quantidade));
             } catch (NumberFormatException e) {
-                System.out.println("Valor inválido, item ignorado.");
+                System.out.println("Digite só números. Item ignorado.");
             }
         }
         System.out.println(fazerPedido.executar(new FazerPedidoEntrada(restauranteId, itens)));
