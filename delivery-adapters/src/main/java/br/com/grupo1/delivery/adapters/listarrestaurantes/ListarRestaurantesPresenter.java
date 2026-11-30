@@ -12,7 +12,7 @@ public class ListarRestaurantesPresenter {
     public String apresentar(ListarRestaurantesSaida saida) {
         StringBuilder texto = new StringBuilder("Restaurantes:\n");
         for (RestauranteResumo restaurante : saida.restaurantes()) {
-            texto.append("\n").append(restaurante.nome()).append("  (id: ").append(restaurante.id()).append(")\n");
+            texto.append("\n").append(restaurante.id()).append(" - ").append(restaurante.nome()).append('\n');
             if (restaurante.aberto()) {
                 texto.append("   Aberto - pedido mínimo R$ ").append(reais(restaurante.pedidoMinimo()))
                         .append(", taxa de entrega R$ ").append(reais(restaurante.taxaDeEntrega())).append('\n');

@@ -51,17 +51,17 @@ public final class DeliveryApplication {
 
     /** Dados de exemplo para a demonstração (ainda não há cadastro de restaurantes). */
     private static void cadastrarRestaurantesDeExemplo(RestauranteRepositorioEmMemoria restaurantes) {
-        restaurantes.adicionar(new Restaurante("pizzaria", "Pizzaria do Chefe", true,
+        restaurantes.adicionar(new Restaurante("1", "Pizzaria do Chefe", true,
                 new BigDecimal("30.00"), new BigDecimal("8.00"), List.of(
                         new ItemCardapio("Pizza Calabresa", new BigDecimal("45.00")),
                         new ItemCardapio("Pizza Margherita", new BigDecimal("42.00")),
                         new ItemCardapio("Refrigerante 2L", new BigDecimal("12.00")))));
-        restaurantes.adicionar(new Restaurante("sushi", "Sushi da Praça", true,
+        restaurantes.adicionar(new Restaurante("2", "Sushi da Praça", true,
                 new BigDecimal("50.00"), new BigDecimal("10.00"), List.of(
                         new ItemCardapio("Combo 20 peças", new BigDecimal("65.00")),
                         new ItemCardapio("Temaki de Salmão", new BigDecimal("28.00")),
                         new ItemCardapio("Missoshiru", new BigDecimal("9.00")))));
-        restaurantes.adicionar(new Restaurante("hamburgueria", "Hamburgueria 24h", false,
+        restaurantes.adicionar(new Restaurante("3", "Hamburgueria 24h", false,
                 new BigDecimal("20.00"), new BigDecimal("5.00"), List.of(
                         new ItemCardapio("X-Burguer", new BigDecimal("25.00")),
                         new ItemCardapio("Batata Frita", new BigDecimal("15.00")))));
