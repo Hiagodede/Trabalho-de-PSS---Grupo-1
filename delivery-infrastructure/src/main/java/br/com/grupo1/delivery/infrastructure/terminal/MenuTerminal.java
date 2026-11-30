@@ -5,7 +5,11 @@ import br.com.grupo1.delivery.adapters.cancelarpedido.CancelarPedidoController;
 import br.com.grupo1.delivery.adapters.fazerpedido.FazerPedidoController;
 import br.com.grupo1.delivery.application.atualizarstatus.AtualizarStatusEntrada;
 import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoEntrada;
+import br.com.grupo1.delivery.application.fazerpedido.FazerPedidoEntrada;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -40,7 +44,7 @@ public class MenuTerminal {
                 return;
             }
             switch (entrada.nextLine().trim()) {
-                case "1" -> System.out.println("TODO dupla A"); // dupla A
+                case "1" -> fazerPedido(entrada);
                 case "2" -> atualizarStatus(entrada);
                 case "3" -> cancelarPedido(entrada);
                 case "0" -> {
@@ -49,6 +53,30 @@ public class MenuTerminal {
                 default -> System.out.println("Opção inválida.");
             }
         }
+    }
+
+    // ---------- Dupla A: Fazer pedido ----------
+    private void fazerPedido(Scanner entrada) {
+        System.out.print("Id do restaurante: ");
+        String restauranteId = entrada.nextLine().trim();
+        List<FazerPedidoEntrada.Item> itens = new ArrayList<>();
+        while (true) {
+            System.out.print("Nome do prato (Enter para terminar): ");
+            String prato = entrada.nextLine().trim();
+            if (prato.isEmpty()) {
+                break;
+            }
+            try {
+                System.out.print("Quantidade: ");
+                int quantidade = Integer.parseInt(entrada.nextLine().trim());
+                System.out.print("Preço unitário (ex.: 25.90): ");
+                BigDecimal preco = new BigDecimal(entrada.nextLine().trim().replace(',', '.'));
+                itens.add(new FazerPedidoEntrada.Item(prato, quantidade, preco));
+            } catch (NumberFormatException e) {
+                System.out.println("Valor inválido, item ignorado.");
+            }
+        }
+        System.out.println(fazerPedido.executar(new FazerPedidoEntrada(restauranteId, itens)));
     }
 
     // ---------- Dupla B: Atualizar status ----------
