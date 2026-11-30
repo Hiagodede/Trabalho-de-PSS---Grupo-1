@@ -3,13 +3,12 @@ package br.com.grupo1.delivery.domain.pedido;
 import java.math.BigDecimal;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import br.com.grupo1.delivery.domain.RegraDeNegocioException;
 
 /**
- * Regras a testar. Tire o @Disabled quando escrever cada teste. Dupla A.
+ * Testes do domínio de Fazer pedido. Dupla A.
  */
 class PedidoFazerPedidoTest {
 
