@@ -6,7 +6,10 @@ import br.com.grupo1.delivery.application.atualizarstatus.AtualizarStatusSaida;
 public class AtualizarStatusPresenter {
 
     public String apresentar(AtualizarStatusSaida saida) {
-        // TODO dupla B: montar a mensagem para o terminal
-        throw new UnsupportedOperationException("TODO dupla B");
+        return "Pedido " + saida.pedidoId() + " atualizado. Novo status: " + saida.novoStatus() + ".";
+    }
+
+    public String apresentarErro(String mensagem) {
+        return "Não foi possível atualizar o status. " + mensagem;
     }
 }
