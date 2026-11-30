@@ -3,6 +3,7 @@ package br.com.grupo1.delivery.infrastructure.terminal;
 import br.com.grupo1.delivery.adapters.atualizarstatus.AtualizarStatusController;
 import br.com.grupo1.delivery.adapters.cancelarpedido.CancelarPedidoController;
 import br.com.grupo1.delivery.adapters.fazerpedido.FazerPedidoController;
+import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoEntrada;
 
 import java.util.Scanner;
 
@@ -26,11 +27,33 @@ public class MenuTerminal {
 
     public void iniciar() {
         Scanner entrada = new Scanner(System.in);
-        // TODO: laço do menu
-        //   1 - Fazer pedido      -> dupla A
-        //   2 - Atualizar status  -> dupla B
-        //   3 - Cancelar pedido   -> dupla C
-        //   0 - Sair
-        throw new UnsupportedOperationException("TODO menu");
+        while (true) {
+            System.out.println();
+            System.out.println("=== Delivery ===");
+            System.out.println("1 - Fazer pedido");
+            System.out.println("2 - Atualizar status");
+            System.out.println("3 - Cancelar pedido");
+            System.out.println("0 - Sair");
+            System.out.print("Opção: ");
+            if (!entrada.hasNextLine()) {
+                return;
+            }
+            switch (entrada.nextLine().trim()) {
+                case "1" -> System.out.println("TODO dupla A"); // dupla A
+                case "2" -> System.out.println("TODO dupla B"); // dupla B
+                case "3" -> cancelarPedido(entrada);
+                case "0" -> {
+                    return;
+                }
+                default -> System.out.println("Opção inválida.");
+            }
+        }
+    }
+
+    // ---------- Dupla C: Cancelar pedido ----------
+    private void cancelarPedido(Scanner entrada) {
+        System.out.print("Id do pedido: ");
+        String pedidoId = entrada.nextLine().trim();
+        System.out.println(cancelarPedido.executar(new CancelarPedidoEntrada(pedidoId)));
     }
 }

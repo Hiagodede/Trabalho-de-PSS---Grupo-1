@@ -5,10 +5,9 @@ import java.math.BigDecimal;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-/** Regras a testar. Tire o @Disabled quando escrever cada teste. Dupla C. */
+/** Testes do domínio de Cancelar pedido. Dupla C. */
 class PedidoCancelarTest {
     
     @Test
@@ -23,7 +22,6 @@ class PedidoCancelarTest {
     }
 
     @Test
-    @Disabled("Aguardando avancarStatus() ou proxStatus da dupla B")
     void cancelaPedidoEmPreparo() {
     // prepara
     List<ItemPedido> itens = List.of(new ItemPedido("Porção de Fritas", 1, new BigDecimal("30.00")));
@@ -36,7 +34,6 @@ class PedidoCancelarTest {
     }
 
     @Test
-    @Disabled("Aguardando avancarStatus() ou proxStatus da dupla B")
     void naoCancelaDepoisDeSairParaEntrega() {
     // prepara
     List<ItemPedido> itens = List.of(new ItemPedido("Hambúrguer", 2, new BigDecimal("25.00")));
