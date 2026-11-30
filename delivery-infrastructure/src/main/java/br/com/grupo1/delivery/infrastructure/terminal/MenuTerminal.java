@@ -3,6 +3,7 @@ package br.com.grupo1.delivery.infrastructure.terminal;
 import br.com.grupo1.delivery.adapters.atualizarstatus.AtualizarStatusController;
 import br.com.grupo1.delivery.adapters.cancelarpedido.CancelarPedidoController;
 import br.com.grupo1.delivery.adapters.fazerpedido.FazerPedidoController;
+import br.com.grupo1.delivery.application.atualizarstatus.AtualizarStatusEntrada;
 import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoEntrada;
 
 import java.util.Scanner;
@@ -40,7 +41,7 @@ public class MenuTerminal {
             }
             switch (entrada.nextLine().trim()) {
                 case "1" -> System.out.println("TODO dupla A"); // dupla A
-                case "2" -> System.out.println("TODO dupla B"); // dupla B
+                case "2" -> atualizarStatus(entrada);
                 case "3" -> cancelarPedido(entrada);
                 case "0" -> {
                     return;
@@ -48,6 +49,13 @@ public class MenuTerminal {
                 default -> System.out.println("Opção inválida.");
             }
         }
+    }
+
+    // ---------- Dupla B: Atualizar status ----------
+    private void atualizarStatus(Scanner entrada) {
+        System.out.print("Id do pedido: ");
+        String pedidoId = entrada.nextLine().trim();
+        System.out.println(atualizarStatus.executar(new AtualizarStatusEntrada(pedidoId)));
     }
 
     // ---------- Dupla C: Cancelar pedido ----------
