@@ -31,6 +31,11 @@ class AtualizarStatusInteractorTest {
         public Optional<Pedido> buscarPorId(String id) {
             return Optional.ofNullable(pedidos.get(id));
         }
+
+        @Override
+        public String proximoId() {
+            return String.valueOf(pedidos.size() + 1);
+        }
     }
 
     private final PedidoRepositorioFake repositorio = new PedidoRepositorioFake();

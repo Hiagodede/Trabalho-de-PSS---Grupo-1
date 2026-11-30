@@ -13,6 +13,7 @@ import java.util.Optional;
 public class PedidoRepositorioEmMemoria implements PedidoRepositorio {
 
     private final Map<String, Pedido> pedidos = new HashMap<>();
+    private int ultimoId = 0;
 
     @Override
     public void salvar(Pedido pedido) {
@@ -23,5 +24,11 @@ public class PedidoRepositorioEmMemoria implements PedidoRepositorio {
     @Override
     public Optional<Pedido> buscarPorId(String id) {
         return Optional.ofNullable(pedidos.get(id));
+    }
+
+    @Override
+    public String proximoId() {
+        ultimoId++;
+        return String.valueOf(ultimoId);
     }
 }
