@@ -6,7 +6,10 @@ import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoSaida;
 public class CancelarPedidoPresenter {
 
     public String apresentar(CancelarPedidoSaida saida) {
-        // TODO dupla C: montar a mensagem para o terminal
-        throw new UnsupportedOperationException("TODO dupla C");
+        return "Pedido " + saida.pedidoId() + " cancelado. Status: " + saida.status() + ".";
+    }
+
+    public String apresentarErro(String mensagem) {
+        return "Não foi possível cancelar. " + mensagem;
     }
 }

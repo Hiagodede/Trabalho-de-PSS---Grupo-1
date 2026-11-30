@@ -2,6 +2,8 @@ package br.com.grupo1.delivery.adapters.cancelarpedido;
 
 import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedido;
 import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoEntrada;
+import br.com.grupo1.delivery.application.cancelarpedido.CancelarPedidoSaida;
+import br.com.grupo1.delivery.domain.RegraDeNegocioException;
 
 /** Recebe o pedido do usuário, monta a entrada e chama o caso de uso. Sem regra de negócio. Dupla C. */
 public class CancelarPedidoController {
@@ -15,7 +17,11 @@ public class CancelarPedidoController {
     }
 
     public String executar(CancelarPedidoEntrada entrada) {
-        // TODO dupla C: chamar o caso de uso e passar a saída para o presenter
-        throw new UnsupportedOperationException("TODO dupla C");
+        try {
+            CancelarPedidoSaida saida = casoDeUso.executar(entrada);
+            return presenter.apresentar(saida);
+        } catch (RegraDeNegocioException e) {
+            return presenter.apresentarErro(e.getMessage());
+        }
     }
 }
