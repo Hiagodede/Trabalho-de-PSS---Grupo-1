@@ -29,7 +29,12 @@ public class FazerPedidoInteractor implements FazerPedido {
                 .orElseThrow(() -> new RegraDeNegocioException(
                         "Restaurante " + entrada.restauranteId() + " não encontrado."));
 
-        // 2. monta os itens com nome e preço do cardápio do restaurante (ItemPedido valida a quantidade)
+        // 2. restaurante fechado não aceita pedido (antes de olhar os pratos)
+        if (!restaurante.aberto()) {
+            throw new RegraDeNegocioException("O restaurante " + restaurante.nome() + " está fechado.");
+        }
+
+        // 3. monta os itens com nome e preço do cardápio do restaurante (ItemPedido valida a quantidade)
         if (entrada.itens() == null || entrada.itens().isEmpty()) {
             throw new RegraDeNegocioException("O pedido precisa ter pelo menos um item.");
         }
@@ -40,10 +45,7 @@ public class FazerPedidoInteractor implements FazerPedido {
                 })
                 .toList();
 
-        // 3. regras do restaurante: precisa estar aberto e o pedido precisa atingir o mínimo
-        if (!restaurante.aberto()) {
-            throw new RegraDeNegocioException("O restaurante " + restaurante.nome() + " está fechado.");
-        }
+        // 4. o pedido precisa atingir o mínimo do restaurante
         BigDecimal valorDosItens = itens.stream()
                 .map(ItemPedido::subtotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -52,7 +54,7 @@ public class FazerPedidoInteractor implements FazerPedido {
                     + " é R$ " + restaurante.pedidoMinimo() + ".");
         }
 
-        // 4. cria o pedido (começa como RECEBIDO), salva e devolve a saída
+        // 5. cria o pedido (começa como RECEBIDO), salva e devolve a saída
         String pedidoId = UUID.randomUUID().toString().substring(0, 8);
         Pedido pedido = new Pedido(pedidoId, restaurante.id(), itens, restaurante.taxaDeEntrega());
         pedidoRepositorio.salvar(pedido);
