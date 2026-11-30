@@ -62,7 +62,7 @@ public class MenuTerminal {
     private void fazerPedido(Scanner entrada) {
         System.out.println();
         System.out.print(listarRestaurantes.executar());
-        System.out.print("\nId do restaurante (o que está entre colchetes): ");
+        System.out.print("\nDigite o id do restaurante (ex.: pizzaria): ");
         String restauranteId = entrada.nextLine().trim().toLowerCase();
         List<FazerPedidoEntrada.Item> itens = new ArrayList<>();
         while (true) {

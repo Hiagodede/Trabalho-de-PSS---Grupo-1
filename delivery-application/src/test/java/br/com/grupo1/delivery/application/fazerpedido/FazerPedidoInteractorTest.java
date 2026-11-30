@@ -90,8 +90,9 @@ class FazerPedidoInteractorTest {
 
     @Test
     void recusaRestauranteFechado() {
-        assertThrows(RegraDeNegocioException.class, () -> casoDeUso.executar(
+        RegraDeNegocioException erro = assertThrows(RegraDeNegocioException.class, () -> casoDeUso.executar(
                 new FazerPedidoEntrada("hamburgueria", List.of(item(1, 2)))));
+        assertEquals("O restaurante Hamburgueria está fechado.", erro.getMessage());
     }
 
     @Test
