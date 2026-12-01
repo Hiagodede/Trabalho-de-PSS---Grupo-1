@@ -1,6 +1,8 @@
 package br.com.grupo1.delivery.domain.restaurante;
 
 import br.com.grupo1.delivery.domain.RegraDeNegocioException;
+import br.com.grupo1.delivery.domain.frete.FreteGratisAcimaDe;
+import br.com.grupo1.delivery.domain.frete.PoliticaDeFrete;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
@@ -15,17 +17,23 @@ public class Restaurante {
     private final String nome;
     private boolean aberto;
     private final BigDecimal pedidoMinimo;
-    private final BigDecimal taxaDeEntrega;
+    private final PoliticaDeFrete politicaDeFrete; // cada restaurante escolhe como cobra o frete
     private final List<ItemCardapio> cardapio;
 
-    public Restaurante(String id, String nome, boolean aberto, BigDecimal pedidoMinimo, BigDecimal taxaDeEntrega,
-                       List<ItemCardapio> cardapio) {
+    public Restaurante(String id, String nome, boolean aberto, BigDecimal pedidoMinimo,
+                       PoliticaDeFrete politicaDeFrete, List<ItemCardapio> cardapio) {
         this.id = id;
         this.nome = nome;
         this.aberto = aberto;
         this.pedidoMinimo = pedidoMinimo;
-        this.taxaDeEntrega = taxaDeEntrega;
+        this.politicaDeFrete = politicaDeFrete;
         this.cardapio = List.copyOf(cardapio);
+    }
+
+    /** Jeito antigo (só com a taxa): usa a regra do contrato, grátis acima de R$ 100. */
+    public Restaurante(String id, String nome, boolean aberto, BigDecimal pedidoMinimo, BigDecimal taxaDeEntrega,
+                       List<ItemCardapio> cardapio) {
+        this(id, nome, aberto, pedidoMinimo, FreteGratisAcimaDe.regraDoContrato(taxaDeEntrega), cardapio);
     }
 
     // ---------- Regras ----------
@@ -75,7 +83,11 @@ public class Restaurante {
     }
 
     public BigDecimal taxaDeEntrega() {
-        return taxaDeEntrega;
+        return politicaDeFrete.taxa();
+    }
+
+    public PoliticaDeFrete politicaDeFrete() {
+        return politicaDeFrete;
     }
 
     public List<ItemCardapio> cardapio() {
