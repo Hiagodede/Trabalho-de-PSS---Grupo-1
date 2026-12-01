@@ -55,7 +55,7 @@ public class FazerPedidoInteractor implements FazerPedido {
 
         // 5. cria o pedido (começa como RECEBIDO), salva e devolve a saída
         String pedidoId = pedidoRepositorio.proximoId();
-        Pedido pedido = new Pedido(pedidoId, restaurante.id(), itens, restaurante.taxaDeEntrega());
+        Pedido pedido = new Pedido(pedidoId, restaurante.id(), itens, restaurante.politicaDeFrete());
         pedidoRepositorio.salvar(pedido);
         return new FazerPedidoSaida(pedido.id(), pedido.total(), pedido.status().name());
     }

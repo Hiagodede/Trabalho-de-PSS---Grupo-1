@@ -1,6 +1,9 @@
 package br.com.grupo1.delivery.domain.pedido;
 
-import br.com.grupo1.delivery.domain.RegraDeNegocioException;
+import br.com.grupo1.delivery.domain.frete.FreteGratisAcimaDe;
+import br.com.grupo1.delivery.domain.frete.PoliticaDeFrete;
+import br.com.grupo1.delivery.domain.pedido.estado.EstadoPedido;
+import br.com.grupo1.delivery.domain.pedido.estado.Recebido;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -9,15 +12,20 @@ public class Pedido {
     private final String id;
     private final String restauranteId;
     private final List<ItemPedido> itens;
-    private final BigDecimal taxaDeEntrega;
-    private StatusPedido status;
+    private final PoliticaDeFrete politicaDeFrete; // Strategy: como cobrar o frete
+    private EstadoPedido estado;                   // State: em que etapa o pedido está
 
-    public Pedido(String id, String restauranteId, List<ItemPedido> itens, BigDecimal taxaDeEntrega) {
+    public Pedido(String id, String restauranteId, List<ItemPedido> itens, PoliticaDeFrete politicaDeFrete) {
         this.id = id;
         this.restauranteId = restauranteId;
         this.itens = List.copyOf(itens);
-        this.taxaDeEntrega = taxaDeEntrega;
-        this.status = StatusPedido.RECEBIDO;
+        this.politicaDeFrete = politicaDeFrete;
+        this.estado = new Recebido(); // todo pedido começa como RECEBIDO
+    }
+
+    /** Jeito antigo (só com a taxa): usa a regra do contrato, grátis acima de R$ 100. */
+    public Pedido(String id, String restauranteId, List<ItemPedido> itens, BigDecimal taxaDeEntrega) {
+        this(id, restauranteId, itens, FreteGratisAcimaDe.regraDoContrato(taxaDeEntrega));
     }
 
     // ---------- Dupla A: Fazer pedido ----------
@@ -26,26 +34,18 @@ public class Pedido {
         for (ItemPedido item : itens) {
             soma = soma.add(item.subtotal());
         }
-        // frete grátis acima de R$ 100 (combinado no contrato)
-        if (soma.compareTo(new BigDecimal("100")) > 0) {
-            return soma;
-        }
-        return soma.add(this.taxaDeEntrega);
+        // quem decide o frete é a política do restaurante
+        return soma.add(politicaDeFrete.calcular(soma));
     }
 
     // ---------- Dupla B: Atualizar status ----------
     public void avancarStatus() {
-        this.status = status.proximo().orElseThrow(() -> 
-            new RegraDeNegocioException("Não é possivel avançar: o pedido está " + status + "."));
+        estado = estado.avancar(); // o próprio estado sabe qual é o próximo (ou dá erro)
     }
 
     // ---------- Dupla C: Cancelar pedido ----------
     public void cancelar() {
-        // só dá pra cancelar enquanto o pedido ainda está no restaurante
-        if (status != StatusPedido.RECEBIDO && status != StatusPedido.EM_PREPARO) {
-            throw new RegraDeNegocioException("Não é possível cancelar: o pedido está " + status + ".");
-        }
-        this.status = StatusPedido.CANCELADO;
+        estado = estado.cancelar(); // só Recebido e EmPreparo deixam cancelar
     }
 
     // ---------- Leitura (todas as duplas) ----------
@@ -61,11 +61,11 @@ public class Pedido {
         return itens;
     }
 
-    public BigDecimal taxaDeEntrega() {
-        return taxaDeEntrega;
+    public PoliticaDeFrete politicaDeFrete() {
+        return politicaDeFrete;
     }
 
     public StatusPedido status() {
-        return status;
+        return estado.status();
     }
 }
