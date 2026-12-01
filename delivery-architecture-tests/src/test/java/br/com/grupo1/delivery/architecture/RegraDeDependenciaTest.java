@@ -8,14 +8,9 @@ import com.tngtech.archunit.lang.ArchRule;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 /**
- * Verifica automaticamente a Regra de Dependência da Clean Architecture:
- * o código-fonte só pode depender de camadas MAIS INTERNAS.
- *
- * <pre>
- *   infrastructure  →  adapters  →  application  →  domain
- * </pre>
- *
- * Se algum PR violar essas regras, o build falha no CI.
+ * Testa a regra de dependência: cada camada só pode usar as camadas de dentro.
+ * infrastructure -> adapters -> application -> domain
+ * Se alguém importar errado, o teste falha e o PR não passa no CI.
  */
 @AnalyzeClasses(
         packages = "br.com.grupo1.delivery",
@@ -27,7 +22,7 @@ class RegraDeDependenciaTest {
     private static final String ADAPTERS = "br.com.grupo1.delivery.adapters..";
     private static final String INFRASTRUCTURE = "br.com.grupo1.delivery.infrastructure..";
 
-    /** Pacotes de frameworks e detalhes técnicos que o núcleo não pode conhecer. */
+    // frameworks e banco que o domínio e os casos de uso não podem usar
     private static final String[] FRAMEWORKS = {
             "org.springframework..",
             "jakarta..",
@@ -58,6 +53,19 @@ class RegraDeDependenciaTest {
                     .should().dependOnClassesThat()
                     .resideInAPackage(INFRASTRUCTURE)
                     .because("frameworks e drivers são detalhes que ficam no círculo mais externo");
+
+    // Swing/AWT só pode na infrastructure (é onde está a JanelaDelivery)
+    private static final String[] INTERFACE_GRAFICA = {
+            "javax.swing..",
+            "java.awt.."
+    };
+
+    @ArchTest
+    static final ArchRule interface_grafica_so_na_infraestrutura =
+            noClasses().that().resideInAnyPackage(DOMAIN, APPLICATION, ADAPTERS)
+                    .should().dependOnClassesThat()
+                    .resideInAnyPackage(INTERFACE_GRAFICA)
+                    .because("a tela é um detalhe: trocar terminal por Swing não pode mexer nas regras nem nos adaptadores");
 
     @ArchTest
     static final ArchRule nucleo_independente_de_frameworks =

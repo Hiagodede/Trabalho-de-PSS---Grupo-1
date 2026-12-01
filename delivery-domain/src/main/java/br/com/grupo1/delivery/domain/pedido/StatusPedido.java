@@ -11,6 +11,7 @@ public enum StatusPedido {
     ENTREGUE,
     CANCELADO;
 
+    // ENTREGUE e CANCELADO não têm próximo, por isso o Optional vazio
     public Optional<StatusPedido> proximo() {
         return switch (this) {
             case RECEBIDO          -> Optional.of(EM_PREPARO);
@@ -20,7 +21,7 @@ public enum StatusPedido {
         };
     }
 
-    public boolean StatusFinal() {
+    public boolean statusFinal() {
         return proximo().isEmpty();
     }
 }

@@ -11,6 +11,6 @@ public interface PedidoRepositorio {
 
     Optional<Pedido> buscarPorId(String id);
 
-    /** Gera o id do próximo pedido (1, 2, 3...). Quem guarda os pedidos é quem sabe qual é o próximo. */
+    /** Gera o id do próximo pedido (1, 2, 3...). Fica aqui porque é o repositório que sabe quantos já tem. */
     String proximoId();
 }

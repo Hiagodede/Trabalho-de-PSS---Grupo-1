@@ -26,7 +26,7 @@ public class ListarRestaurantesInteractor implements ListarRestaurantes {
     }
 
     private static RestauranteResumo resumir(Restaurante restaurante) {
-        // o número do prato é a posição no cardápio, começando em 1 (o mesmo que Restaurante.prato(numero) usa)
+        // número do prato = posição na lista + 1 (o Restaurante.prato() conta do mesmo jeito)
         List<Prato> cardapio = new ArrayList<>();
         for (int i = 0; i < restaurante.cardapio().size(); i++) {
             ItemCardapio item = restaurante.cardapio().get(i);

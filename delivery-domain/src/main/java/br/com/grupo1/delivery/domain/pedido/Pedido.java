@@ -22,16 +22,15 @@ public class Pedido {
 
     // ---------- Dupla A: Fazer pedido ----------
     public BigDecimal total() {
-        
         BigDecimal soma = BigDecimal.ZERO;
         for (ItemPedido item : itens) {
             soma = soma.add(item.subtotal());
         }
+        // frete grátis acima de R$ 100 (combinado no contrato)
         if (soma.compareTo(new BigDecimal("100")) > 0) {
             return soma;
         }
         return soma.add(this.taxaDeEntrega);
-
     }
 
     // ---------- Dupla B: Atualizar status ----------
@@ -42,6 +41,7 @@ public class Pedido {
 
     // ---------- Dupla C: Cancelar pedido ----------
     public void cancelar() {
+        // só dá pra cancelar enquanto o pedido ainda está no restaurante
         if (status != StatusPedido.RECEBIDO && status != StatusPedido.EM_PREPARO) {
             throw new RegraDeNegocioException("Não é possível cancelar: o pedido está " + status + ".");
         }
