@@ -9,6 +9,7 @@ import java.util.Optional;
 
 /**
  * Guarda os pedidos em memória (usado nos testes e na primeira versão).
+ * Fechou o programa, perdeu tudo. Para usar banco é só criar outra classe que implementa PedidoRepositorio.
  */
 public class PedidoRepositorioEmMemoria implements PedidoRepositorio {
 

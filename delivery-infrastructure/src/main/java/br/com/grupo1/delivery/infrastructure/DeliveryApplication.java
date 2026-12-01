@@ -16,9 +16,12 @@ import br.com.grupo1.delivery.application.fazerpedido.FazerPedidoInteractor;
 import br.com.grupo1.delivery.application.listarrestaurantes.ListarRestaurantesInteractor;
 import br.com.grupo1.delivery.domain.restaurante.ItemCardapio;
 import br.com.grupo1.delivery.domain.restaurante.Restaurante;
+import br.com.grupo1.delivery.infrastructure.swing.JanelaDelivery;
 import br.com.grupo1.delivery.infrastructure.terminal.MenuTerminal;
 
+import java.awt.GraphicsEnvironment;
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -45,8 +48,14 @@ public final class DeliveryApplication {
         ListarRestaurantesController listarRestaurantes = new ListarRestaurantesController(
                 new ListarRestaurantesInteractor(restaurantes), new ListarRestaurantesPresenter());
 
-        // 4. menu
-        new MenuTerminal(fazerPedido, atualizarStatus, cancelarPedido, listarRestaurantes).iniciar();
+        // 4. tela: abre a janela Swing; com --terminal abre o menu antigo
+        //    (as duas chamam os mesmos controllers)
+        boolean usarTerminal = Arrays.asList(args).contains("--terminal") || GraphicsEnvironment.isHeadless();
+        if (usarTerminal) {
+            new MenuTerminal(fazerPedido, atualizarStatus, cancelarPedido, listarRestaurantes).iniciar();
+        } else {
+            new JanelaDelivery(fazerPedido, atualizarStatus, cancelarPedido, listarRestaurantes).iniciar();
+        }
     }
 
     /** Dados de exemplo para a demonstração (ainda não há cadastro de restaurantes). */

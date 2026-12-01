@@ -13,8 +13,12 @@ cd Trabalho-de-PSS---Grupo-1
 
 mvn verify                                  # compila, roda os testes e checa a arquitetura
 mvn install -DskipTests
-mvn -pl delivery-infrastructure exec:java   # executa a aplicação
+mvn -pl delivery-infrastructure exec:java   # executa a aplicação (abre a janela Swing)
+mvn -pl delivery-infrastructure exec:java -Dexec.args=--terminal   # mesma aplicação no terminal
 ```
+
+A janela Swing (`infrastructure/swing/JanelaDelivery`) e o menu do terminal (`infrastructure/terminal/MenuTerminal`)
+usam os mesmos controllers: trocar a interface não muda nada em `domain`, `application` nem `adapters`.
 
 ## Estrutura
 
